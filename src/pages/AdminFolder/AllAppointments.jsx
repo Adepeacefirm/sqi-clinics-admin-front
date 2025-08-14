@@ -3,6 +3,7 @@ import { useContext } from "react";
 import { AdminContext } from "../../context/AdminContext";
 import { useEffect } from "react";
 import { assets } from "../../assets/assets";
+import { useState } from "react";
 
 const AllAppointments = () => {
   const {
@@ -12,6 +13,8 @@ const AllAppointments = () => {
     getAllAppointments,
     cancelAppointment,
     undoCancelAppointment,
+    loading,
+    setLoading,
   } = useContext(AdminContext);
 
   useEffect(() => {
@@ -76,7 +79,9 @@ const AllAppointments = () => {
                   onClick={() => {
                     undoCancelAppointment(item._id);
                   }}
-                  className="text-red-400 text-xs font-medium cursor-pointer"
+                  className={`text-red-400 text-xs font-medium ${
+                    loading ? "cursor-not-allowed" : "cursor-pointer"
+                  }`}
                 >
                   {" "}
                   Cancelled{" "}
@@ -87,7 +92,9 @@ const AllAppointments = () => {
             ) : (
               <img
                 onClick={() => cancelAppointment(item._id)}
-                className="w-10 cursor-pointer"
+                className={`w-10 ${
+                  loading ? "cursor-not-allowed" : "cursor-pointer"
+                }`}
                 src={assets.cancel_icon}
                 alt=""
               />

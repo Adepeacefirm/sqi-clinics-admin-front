@@ -10,6 +10,7 @@ const AdminContextProvider = ({ children }) => {
   const [doctors, setDoctors] = useState([]);
   const [appointments, setAppointments] = useState([]);
   const [dashData, setDashData] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const backendUrl = import.meta.env.VITE_BACKEND_URL;
 
@@ -23,6 +24,7 @@ const AdminContextProvider = ({ children }) => {
         console.log(response.data.doctors);
       } else {
         toast.error(response.data.message);
+        console.log(response.data);
       }
     } catch (error) {
       toast.error(error.response?.data?.message || error.message);
@@ -48,6 +50,7 @@ const AdminContextProvider = ({ children }) => {
   };
 
   const cancelAppointment = async (appId) => {
+    setLoading(true);
     try {
       const response = await axios.patch(
         `${backendUrl}/api/admin/cancel-appointment`,
@@ -62,9 +65,12 @@ const AdminContextProvider = ({ children }) => {
       }
     } catch (error) {
       console.log(error);
+    } finally {
+      setLoading(false);
     }
   };
   const undoCancelAppointment = async (appId) => {
+    setLoading(true);
     try {
       const response = await axios.patch(
         `${backendUrl}/api/admin/undo-cancel-appointment`,
@@ -79,6 +85,8 @@ const AdminContextProvider = ({ children }) => {
       }
     } catch (error) {
       console.log(error);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -90,7 +98,6 @@ const AdminContextProvider = ({ children }) => {
       if (response.data.status === "success") {
         setDashData(response.data.dashData);
         console.log(response.data.dashData);
-        
       } else {
         toast.error(response.data.message);
       }
@@ -112,7 +119,9 @@ const AdminContextProvider = ({ children }) => {
     cancelAppointment,
     dashData,
     getDashData,
-    undoCancelAppointment
+    undoCancelAppointment,
+    loading,
+    setLoading,
   };
 
   return (
